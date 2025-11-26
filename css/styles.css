@@ -1,0 +1,54 @@
+:root{
+  --bg: #e8f0f8;
+  --bg-start: #dce8f5;
+  --bg-end: #c9ddf0;
+  --card: #ffffff;
+  --accent: #1e5a9e;
+  --accent-hover: #2b6cb0;
+  --text: #0f2744;
+  --muted: #5a6c7d;
+  --shadow: rgba(15,39,68,0.08);
+  --max-w: 900px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg-start),var(--bg-end)), url('../bg-pattern.svg');
+  background-attachment: fixed, fixed;
+  background-size: auto, 60px 60px;
+  background-color:var(--bg); /* fallback */
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.site-header{
+  max-width:var(--max-w);
+  margin:20px auto 8px;
+  padding:8px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo{width:56px;height:56px;display:block}
+main{max-width:var(--max-w);margin:24px auto;padding:0 16px}
+h1{font-size:clamp(1.5rem,2.5vw,2rem);margin:0}
+
+nav{background:var(--card);border-radius:8px;padding:12px;margin:12px auto;max-width:var(--max-w);box-shadow:0 1px 2px rgba(2,6,23,0.06)}
+nav h2{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0;flex-wrap:wrap}
+nav a{color:var(--accent);text-decoration:none;padding:6px 8px;border-radius:6px}
+nav a:focus, nav a:hover{background:#dae9f7;outline:none;color:var(--accent-hover)}
+
+article{background:var(--card);margin:16px 0;padding:18px;border-radius:10px;box-shadow:0 6px 18px var(--shadow)}
+article h2{margin-top:0;color:var(--text)}
+article h3{color:var(--muted);margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+
+footer{max-width:var(--max-w);margin:24px auto;padding:12px 16px;color:var(--muted);text-align:center}
+
+@media (min-width:800px){nav ul{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0.001ms!important;transition-duration:0.001ms!important}}
+:focus{outline:3px solid #bfdcff;outline-offset:2px}
